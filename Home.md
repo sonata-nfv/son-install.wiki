@@ -7,8 +7,8 @@
 TBD
 
 # SONATA SP
-* **Latest:** Development [Documentation](https://github.com/sonata-nfv/son-emu/tree/v2.1#installation)
-* **v2.1** Stable [Documentation](https://github.com/sonata-nfv/son-emu/tree/v2.1#installation)
+* **Latest:** Development (soon)
+* **v2.1** Stable [Documentation](https://github.com/sonata-nfv/son-install/wiki/SONATA-SP-Installation-v2.1)
 * **v2.0** Deprecated
 
 # SONATA EMULATOR
