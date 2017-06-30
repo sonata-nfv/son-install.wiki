@@ -21,7 +21,7 @@ git checkout v2.1
 ansible-playbook utils/deploy/sp.yml
 ```
 
-# Pre requisites
+# Prerequisites
 
 
 # Installation Options
