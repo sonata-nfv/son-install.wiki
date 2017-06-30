@@ -11,7 +11,7 @@ If your system meets the prerequisites, proceed with running the following comma
 * On a clean Ubuntu 16.04 installation
 ```
 sudo apt-get install -y software-properties-common
-sudo apt-add-repository ppa:ansible/ansible
+sudo apt-add-repository -y ppa:ansible/ansible
 sudo apt-get update
 sudo apt-get install -y ansible
 sudo apt-get install -y git
