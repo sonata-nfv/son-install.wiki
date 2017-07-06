@@ -50,7 +50,7 @@ To install SONATA Service Platform v2.1 you only need to follow the steps descri
 * The public IP is the IP in the ipv4 interface card. It is used to access the GUI, BSS and the Gatekeeper
 
 ## Custom Installation
-For custom installation, a configuration file is available in the folder: `utils/deploy/sp.yml`
+For custom installation, a configuration file is available in the folder: `roles/sp/defaults/main.yml`
 
 ```
 ---
