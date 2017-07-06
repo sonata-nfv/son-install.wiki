@@ -22,11 +22,35 @@ ansible-playbook utils/deploy/sp.yml
 ```
 
 # Prerequisites
+## Service Platform
+### Hardware:
+* Minimal size requirements
+    * Memory 4GB RAM
+    * CPU 1vCPU
+    * Disk 25GB
 
+* Recommended size requirements
+    * Memory 8GB
+    * CPU 4vCPU
+    * Disk 80GB
+
+### Software:
+* Ansible 2.3.0+
+* Git
+* Docker CE 17.06
+
+## NFVI PoP
+* Openstack Mitaka (single node installation - multi node is not supported in v2.1) + [SONATA SFC component for VIM](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/utils/README.md)
 
 # Installation Options
 ## Default Installation
+To install SONATA Service Platform v2.1 you only need to follow the steps described above taking into account that the configuration will be the following:
+
+* Ansible target: -> Localhost
+* The public IP is the IP in the ipv4 interface card. It is used to access the GUI, BSS and the Gatekeeper
+
 ## Custom Installation
+For custom installation, a configuration file is available in the folder: `utils/deploy/sp.yml`
 
 ```
 ---
@@ -77,3 +101,12 @@ gtk_keycloak_user: "admin"
 ```
 
 # Next Steps
+Once the service platform is installed. The following steps can be performed to deploy a dummy network service:
+* Login to Sonata Service Platform GUI
+* Add a new VIM/WIM
+* Package on-onboarding
+* Login to Sonata Service Platform BSS
+* Instance a demo network service from BSS
+* Monitoring a VNF
+
+
