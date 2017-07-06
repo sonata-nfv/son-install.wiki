@@ -107,6 +107,6 @@ Once the service platform is installed. The following steps can be performed to 
 * Package on-onboarding
 * Login to Sonata Service Platform BSS
 * Instance a demo network service from BSS
-* Monitoring a VNF
+* Monitoring a function
 
 
