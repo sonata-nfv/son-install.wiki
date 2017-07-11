@@ -17,8 +17,8 @@ sudo apt-get install -y ansible
 sudo apt-get install -y git
 git clone https://github.com/sonata-nfv/son-install.git
 cd son-install
-git checkout v2.1
-ansible-playbook utils/deploy/sp.yml
+echo sonata | tee /home/ubuntu/.ssh/.vault_pass
+ansible-playbook utils/deploy/sp.yml -e "target=localhost plat=sp public_ip=<your_ip4_address> plat_hostname=<your_ip4_address> fqdn=<your_ip4_address> sp_ver=2.1" -v
 ```
 
 # Prerequisites
