@@ -18,7 +18,7 @@ sudo apt-get install -y git
 git clone https://github.com/sonata-nfv/son-install.git
 cd son-install
 echo sonata | tee /home/ubuntu/.ssh/.vault_pass
-ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address> plat_hostname=<your_ip4_address> fqdn=<your_ip4_address>" -v
+ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address>" -v
 ```
 
 # Prerequisites
@@ -53,11 +53,7 @@ To install SONATA Service Platform v2.1 you only need to follow the steps descri
 For custom installation, a configuration file is available in the folder: `group_vars/sp/vault.yml`
 This file is encrypted. To open it, the password should be located `~/.ssh/.vault_pass`. The default password is `sonata`.
 To edit the encrypted file you can use the following command: `ansible-vault edit group_vars/sp/vault.yml`
-
 ```
-#sp_user: sonata
-#sp_pass: "$1$SRc2ws2Z$rSdCC/UKiatagNdfsTVuf0"
-
 # VARs for MONITOR pgSQL database
 upassword: sonata
 urootpw: 1234
@@ -82,6 +78,8 @@ mon_db_name: monitoring
 mon_db_user: monitoringuser
 mon_db_pass: sonata
 ```
+
+To change the default configuration of installation, the following file can be edited: `roles/sp/defaults/main.yml`
 
 ```
 ---
