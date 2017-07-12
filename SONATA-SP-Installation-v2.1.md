@@ -125,8 +125,8 @@ Once the service platform is installed. The following steps can be performed to 
 * [Login to Sonata Service Platform GUI ](https://github.com/sonata-nfv/son-gui/wiki/User-login)
 * [Add a new WIM/VIM](https://github.com/sonata-nfv/son-gui/wiki/Add-new-WIM-VIM) 
 * [Package on boarding](https://github.com/sonata-nfv/son-gkeeper/wiki/Package-on-boarding-feature)
-* [Login to Sonata Service Platform BSS](https://github.com/sonata-nfv/son-bss/wiki/User-sign-in-feature)
-* Instance a demo network service from BSS
+* [Login to Sonata Service Platform BSS](https://github.com/sonata-nfv/son-bss/wiki/User-login)
+* [Instance a demo network service from BSS](https://github.com/sonata-nfv/son-bss/wiki/Network-Service-Instantiation)
 * Monitoring a function
 
 
