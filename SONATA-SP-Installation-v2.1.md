@@ -18,7 +18,7 @@ sudo apt-get install -y git
 git clone https://github.com/sonata-nfv/son-install.git
 cd son-install
 echo sonata | tee /home/ubuntu/.ssh/.vault_pass
-ansible-playbook utils/deploy/sp.yml -e "target=localhost plat=sp public_ip=<your_ip4_address> plat_hostname=<your_ip4_address> fqdn=<your_ip4_address> sp_ver=2.1" -v
+ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address> plat_hostname=<your_ip4_address> fqdn=<your_ip4_address>" -v
 ```
 
 # Prerequisites
@@ -85,33 +85,40 @@ mon_db_pass: sonata
 
 ```
 ---
+######################
 # defaults file for sp
+######################
 
 nbofvms: 1
 pop: alabs
 proj: demo
 distro: xenial
-target: localhost
 plat: sp
 
-# The vm_user is used to install and manage the Service Platform
-vm_user: "{ ansible_ssh_user }"
-
-# By default public IP is the VM IP address
-# Can be changed by the external IP address to access the VM
-# DEFAULT: "{{ ansible_default_ipv4.address }}"
-public_ip: "{{ ansible_default_ipv4.address }}"
-
-# Hostname
-plat_hostname: sonata-sp
-
-# Docker network internal segment name
+########################
+# Docker network segment
+########################
+# Docker network name
 docker_network_name: son-sp
 
-# SONATA 5G NFV SP development/latest version
+#############################################
+# SONATA 5G NFV SP specific version variables
+#############################################
+# SONATA SP Version. This installer was created to deploy version 2.1
 sp_ver: 2.1
-domain_name: "{{ ansible_default_ipv4.address }}"
-fqdn: "{{ domain_name }}"
+
+# SONATA SP Hostname. Default Public IP address
+plat_hostname: "{{ public_ip }}"
+
+# SONATA SP Domain Name. Default Public IP address
+domain_name: "{{ public_ip }}"
+
+# SONATA SP fqdn. Default Public IP address
+fqdn: "{{ public_ip }}"
+
+# SONATA SP User created by son-install
+sp_user: sonata
+sp_pass: "$1$SRc2ws2Z$rSdCC/UKiatagNdfsTVuf0"
 
 ```
 
