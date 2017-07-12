@@ -47,10 +47,41 @@ ansible-playbook utils/deploy/sp.yml -e "target=localhost plat=sp public_ip=<you
 To install SONATA Service Platform v2.1 you only need to follow the steps described above taking into account that the configuration will be the following:
 
 * Ansible target: -> Localhost
-* The public IP is the IP in the ipv4 interface card. It is used to access the GUI, BSS and the Gatekeeper
+* The public IP is the IP in the ipv4 interface card. It is used to access the GUI, BSS and the Gatekeeper API
 
 ## Custom Installation
-For custom installation, a configuration file is available in the folder: `roles/sp/defaults/main.yml`
+For custom installation, a configuration file is available in the folder: `group_vars/sp/vault.yml`
+This file is encrypted. To open it, the password should be located `~/.ssh/.vault_pass`. The default password is `sonata`.
+To edit the encrypted file you can use the following command: `ansible-vault edit group_vars/sp/vault.yml`
+
+```
+#sp_user: sonata
+#sp_pass: "$1$SRc2ws2Z$rSdCC/UKiatagNdfsTVuf0"
+
+# VARs for MONITOR pgSQL database
+upassword: sonata
+urootpw: 1234
+dbname: monitoring
+dbuser: monitoringuser
+
+# VARs for GATEKEEPER pgSQL database
+gtk_db_name: gatekeeper
+gtk_db_user: sonatatest
+gtk_db_pass: sonata
+
+# VARs for GATEKEEPER USER MGMT
+gtk_keycloak_user: admin
+gtk_keycloak_pass: admin
+
+# VARs for IA
+ia_repo_user: sonatatest
+ia_repo_pass: sonata
+
+#VARs for Monitoring
+mon_db_name: monitoring
+mon_db_user: monitoringuser
+mon_db_pass: sonata
+```
 
 ```
 ---
@@ -82,29 +113,13 @@ sp_ver: 2.1
 domain_name: "{{ ansible_default_ipv4.address }}"
 fqdn: "{{ domain_name }}"
 
-sp_user: sonata
-sp_pass: "$1$SRc2ws2Z$rSdCC/UKiatagNdfsTVuf0"
-
-# Postgres Gatekeeper Password:
-gtk_db_pass: "sonata"
-gtk_db_user: "sonata"
-gtk_db_name: "gatekeeper"
-
-# Postgres Monitoring Password:
-mon_db_pass: "sonata"
-mon_db_user: "monitoringuser"
-mon_db_name: "monitoring"
-
-# Keycloak credentials
-gtk_keycloak_pass: "admin"
-gtk_keycloak_user: "admin"
 ```
 
 # Next Steps
 Once the service platform is installed. The following steps can be performed to deploy a dummy network service:
-* Login to Sonata Service Platform GUI
-* Add a new VIM/WIM
-* Package on-onboarding
+* [Login to Sonata Service Platform GUI ](https://github.com/sonata-nfv/son-gui/wiki/User-login)
+* [Add a new WIM/VIM](https://github.com/sonata-nfv/son-gui/wiki/Add-new-WIM-VIM) 
+* [Package on boarding](https://github.com/sonata-nfv/son-gkeeper/wiki/Package-on-boarding-feature)
 * Login to Sonata Service Platform BSS
 * Instance a demo network service from BSS
 * Monitoring a function
