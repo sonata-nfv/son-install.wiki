@@ -1,10 +1,6 @@
 <p align="center"><img src="https://github.com/sonata-nfv/son-install/wiki/images/sonata_logo_400px.png" /></p>
 
 ***
-
-# Intro
-TBD
-
 # Quick installation summary
 If your system meets the prerequisites, proceed with running the following commands.
 
@@ -18,7 +14,7 @@ sudo apt-get install -y git
 git clone https://github.com/sonata-nfv/son-install.git
 cd son-install
 echo sonata | tee ~/.ssh/.vault_pass
-ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address>" -v
+ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address> sp_ver=3.0" -v
 ```
 
 # Prerequisites
@@ -40,11 +36,11 @@ ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_ad
 * Docker CE 17.06
 
 ## NFVI PoP
-* Openstack Mitaka (single node installation - multi node is not supported in v2.1) + [SONATA SFC component for VIM](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/utils/README.md)
+* Openstack Mitaka (single node installation - multi node is not supported in v3.0 when SFC is used) + [SONATA SFC component for VIM](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/utils/README.md)
 
 # Installation Options
 ## Default Installation
-To install SONATA Service Platform v2.1 you only need to follow the steps described above taking into account that the configuration will be the following:
+To install SONATA Service Platform v3.0 you only need to follow the steps described above taking into account that the configuration will be the following:
 
 * Ansible target: -> Localhost
 * The public IP is the IP in the ipv4 interface card. It is used to access the GUI, BSS and the Gatekeeper API
@@ -102,8 +98,8 @@ docker_network_name: son-sp
 #############################################
 # SONATA 5G NFV SP specific version variables
 #############################################
-# SONATA SP Version. This installer was created to deploy version 2.1
-sp_ver: 2.1
+# SONATA SP Version. This installer was created to deploy version 3.0
+sp_ver: 3.0
 
 # SONATA SP Hostname. Default Public IP address
 plat_hostname: "{{ public_ip }}"
