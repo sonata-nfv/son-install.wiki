@@ -13,8 +13,9 @@ sudo apt-get install -y ansible
 sudo apt-get install -y git
 git clone https://github.com/sonata-nfv/son-install.git
 cd son-install
+git branch v3.1
 echo sonata | tee ~/.ssh/.vault_pass
-ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address> sp_ver=3.1" -v
+ansible-playbook utils/deploy/sp.yml -e "target=localhost public_ip=<your_ip4_address>" -v
 ```
 
 # Prerequisites
